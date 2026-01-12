@@ -1,7 +1,7 @@
 import tkinter as tk
-from tkinter import ttk
 from tkinter import font
 
+# ===== BASE RESOLUTION =====
 basewidth = 1600
 baseheight = 900
 
@@ -9,49 +9,104 @@ root = tk.Tk()
 root.title("UI Example")
 root.geometry("1600x900")
 
-# widget adder
+# ===== PAGE CONTAINER =====
+container = tk.Frame(root)
+container.pack(fill="both", expand=True)
+
+# ===== PAGE STORAGE =====
+pages = {}
+
+# ===== WIDGET STORAGE =====
 widgets = []
 
-def add_widget(widget, x, y, w, h, a, tf, ts):
+# ===== PAGE CREATOR =====
+def create_page(name):
+    frame = tk.Frame(container)
+    frame.place(relx=0, rely=0, relwidth=1, relheight=1)
+    pages[name] = frame
+    return frame
+
+def show_page(name):
+    pages[name].tkraise()
+
+# ===== WIDGET ADDER =====
+def add_widget(parent, widget, x, y, w, h, a, tf, ts):
     widget_font = font.Font(family=tf, size=ts)
     widget.config(font=widget_font)
 
-    widgets.append((widget, x, y, w, h, a, ts))
+    widgets.append((widget, widget_font, x, y, w, h, a, ts))
     widget.place(relx=x, rely=y, width=w, height=h, anchor=a)
 
+# ===== PAGES =====
+playframe = create_page("play")
+mainframe = create_page("main")
 
+# ===== PLAY PAGE =====
+maintitle = tk.Label(playframe, text="Money Clicker")
+add_widget(
+    playframe,
+    maintitle,
+    0.5, 0.15, 1000, 200,
+    "center",
+    "Cascadia Code",
+    35
+)
 
-#//FRAMES\\#
+playbutton = tk.Button(
+    playframe,
+    text="Play",
+    bg="#00c800",
+    bd=2,
+    relief="solid",
+    command=lambda: show_page("main")
+)
+add_widget(
+    playframe,
+    playbutton,
+    0.5, 0.5, 300, 150,
+    "center",
+    "Cascadia Code",
+    20
+)
 
-#// play frame
-playframe = tk.Frame(root)
-playframe.pack(fill="both", expand=True)
+# ===== MAIN PAGE =====
+moneybutton = tk.Button(
+    mainframe,
+    text="$$$",
+    bg="#FFFF00",
+    bd=2,
+    relief="solid"
+)
+add_widget(
+    mainframe,
+    moneybutton,
+    0.5, 0.5, 550, 400,
+    "center",
+    "Farsan",
+    100
+)
 
-# play button
-playbutton = tk.Button(playframe, text="Play", bg="#00c800", bd=2, relief="solid")
-add_widget(playbutton, .5, .5, 300, 150, "center", "Cascadia Code", 20)
-
-
-
-
-# Resize handler
+# ===== RESIZE HANDLER =====
 def resize(event):
     scale_x = event.width / basewidth
     scale_y = event.height / baseheight
     scale = min(scale_x, scale_y)
 
-    for widget, x, y, w, h, ts in widgets:
+    for widget, widget_font, x, y, w, h, a, ts in widgets:
         widget.place(
-            x=int(x * scale_x),
-            y=int(y * scale_y),
-            width=int(w * scale_x),
-            height=int(h * scale_y),
-            new_size = max(8, int(ts * scale))
+            relx=x,
+            rely=y,
+            width=int(w * scale),
+            height=int(h * scale),
+            anchor=a
         )
 
+        new_size = max(8, int(ts * scale))
+        widget_font.configure(size=new_size)
 
-playframe.bind("<Configure>", resize)
+container.bind("<Configure>", resize)
 
-
+# ===== START PAGE =====
+show_page("play")
 
 root.mainloop()
