@@ -9,6 +9,15 @@ root = tk.Tk()
 root.title("UI Example")
 root.geometry("1600x900")
 
+# ===== LOGIC =====
+cash = 0
+cash_var = tk.StringVar(value="Cash: 0")
+
+def gain_cash():
+    global cash
+    cash += 1
+    cash_var.set(f"Cash: {cash}")
+
 # ===== PAGE CONTAINER =====
 container = tk.Frame(root)
 container.pack(fill="both", expand=True)
@@ -70,21 +79,60 @@ add_widget(
 )
 
 # ===== MAIN PAGE =====
+moneylabel = tk.Label(
+    mainframe,
+    textvariable=cash_var
+)
+add_widget(
+    mainframe,
+    moneylabel,
+    0.5, 0.25, 1400, 200,
+    "center",
+    "Cascadia Code",
+    70
+)
+
 moneybutton = tk.Button(
     mainframe,
     text="$$$",
     bg="#FFFF00",
     bd=2,
-    relief="solid"
+    relief="solid",
+    command=gain_cash
 )
 add_widget(
     mainframe,
     moneybutton,
-    0.5, 0.5, 550, 400,
+    0.5, 0.5, 350, 200,
     "center",
-    "Farsan",
+    "Cascadia Code",
     100
 )
+
+upgradepanelbutton = tk.Button(
+    mainframe,
+    text="Upgrades",
+    bg="#98D18D",
+    bd=2,
+    relief="solid"
+)
+add_widget(
+    mainframe,
+    upgradepanelbutton,
+    0.2, 0.25, 300, 100,
+    "center",
+    "Cascadia Code",
+    20
+)
+
+panel = tk.Frame(mainframe, bg="#A0A0A0", bd=3, relief="solid")
+panel.place(
+    relx=0.2,
+    rely=0.5,
+    width=500,
+    height=500
+)
+
 
 # ===== RESIZE HANDLER =====
 def resize(event):
