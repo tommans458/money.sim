@@ -244,6 +244,200 @@ add_widget(
     10
 )
 
+upgradelabelII = tk.Label(
+    upgradepanel,
+    text="Multiplies cash per click",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=180
+)
+add_widget(
+    upgradepanel,
+    upgradelabelII,
+    0.5, 0.5, 200, 50,
+    "ne",
+    "Cascadia Code",
+    10
+)
+
+upgradelabelIII = tk.Label(
+    upgradepanel,
+    text="Earn passive income over time",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=180
+)
+add_widget(
+    upgradepanel,
+    upgradelabelIII,
+    0.5, 0.8, 200, 50,
+    "ne",
+    "Cascadia Code",
+    10
+)
+
+upgradecounterlabelI = tk.Label(
+    upgradepanel,
+    text="Upgrades Purchased: 0",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=60
+)
+add_widget(
+    upgradepanel,
+    upgradecounterlabelI,
+    0.6, 0.2, 80, 50,
+    "n",
+    "Cascadia Code",
+    5
+)
+
+upgradecounterlabelII = tk.Label(
+    upgradepanel,
+    text="Upgrades Purchased: 0",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=60
+)
+add_widget(
+    upgradepanel,
+    upgradecounterlabelII,
+    0.6, 0.5, 80, 50,
+    "n",
+    "Cascadia Code",
+    5
+)
+
+upgradecounterlabelIII = tk.Label(
+    upgradepanel,
+    text="Upgrades Purchased: 0",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=60
+)
+add_widget(
+    upgradepanel,
+    upgradecounterlabelIII,
+    0.6, 0.8, 80, 50,
+    "n",
+    "Cascadia Code",
+    5
+)
+
+upgradecostlabelI = tk.Label(
+    upgradepanel,
+    text="Cost: 10 Cash",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=60
+)
+add_widget(
+    upgradepanel,
+    upgradevaluelabelI,
+    0.75, 0.2, 80, 50,
+    "n",
+    "Cascadia Code",
+    5
+)
+
+upgradecostlabelII = tk.Label(
+    upgradepanel,
+    text="Cost: 100 Cash",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=60
+)
+add_widget(
+    upgradepanel,
+    upgradevaluelabelII,
+    0.75, 0.5, 80, 50,
+    "n",
+    "Cascadia Code",
+    5
+)
+
+upgradecostlabelIII = tk.Label(
+    upgradepanel,
+    text="Cost: 1000 Cash",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=60
+)
+add_widget(
+    upgradepanel,
+    upgradevaluelabelIII,
+    0.75, 0.8, 80, 50,
+    "n",
+    "Cascadia Code",
+    5
+)
+
+upgradevaluelabelI = tk.Label(
+    upgradepanel,
+    text="Value: +1 Cash/Click",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=100
+)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 # ===== RESIZE HANDLER =====
 def resize(event):
     scale_x = event.width / basewidth
