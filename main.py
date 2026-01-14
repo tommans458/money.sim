@@ -345,7 +345,7 @@ upgradecostlabelI = tk.Label(
 )
 add_widget(
     upgradepanel,
-    upgradevaluelabelI,
+    upgradecostlabelI,
     0.75, 0.2, 80, 50,
     "n",
     "Cascadia Code",
@@ -363,7 +363,7 @@ upgradecostlabelII = tk.Label(
 )
 add_widget(
     upgradepanel,
-    upgradevaluelabelII,
+    upgradecostlabelII,
     0.75, 0.5, 80, 50,
     "n",
     "Cascadia Code",
@@ -381,7 +381,7 @@ upgradecostlabelIII = tk.Label(
 )
 add_widget(
     upgradepanel,
-    upgradevaluelabelIII,
+    upgradecostlabelIII,
     0.75, 0.8, 80, 50,
     "n",
     "Cascadia Code",
@@ -397,46 +397,48 @@ upgradevaluelabelI = tk.Label(
     relief="solid",
     wraplength=100
 )
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+add_widget(
+    upgradepanel,
+    upgradevaluelabelI,
+    0.9, 0.2, 80, 50,
+    "n",
+    "Cascadia Code",
+    5
+)
+upgradevaluelabelII = tk.Label(
+    upgradepanel,
+    text="Value: x2 Cash/Click",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=100
+)
+add_widget(
+    upgradepanel,
+    upgradevaluelabelII,
+    0.9, 0.5, 80, 50,
+    "n",
+    "Cascadia Code",
+    5
+)
+upgradevaluelabelIII = tk.Label(
+    upgradepanel,
+    text="Value: +1 Cash/Sec",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=100
+)
+add_widget(
+    upgradepanel,
+    upgradevaluelabelIII,
+    0.9, 0.8, 80, 50,
+    "n",
+    "Cascadia Code",
+    5
+)
 
 # ===== RESIZE HANDLER =====
 def resize(event):
