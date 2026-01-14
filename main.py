@@ -6,7 +6,7 @@ basewidth = 1600
 baseheight = 900
 
 root = tk.Tk()
-root.title("UI Example")
+root.title("Money Clicker")
 root.geometry("1600x900")
 
 # ===== LOGIC =====
@@ -79,9 +79,15 @@ add_widget(
 )
 
 # ===== MAIN PAGE =====
+
+
 moneylabel = tk.Label(
     mainframe,
-    textvariable=cash_var
+    textvariable=cash_var,
+    bg=mainframe.cget("bg"),
+    bd=0,
+    highlightthickness=0,
+    relief="flat"
 )
 add_widget(
     mainframe,
@@ -109,12 +115,59 @@ add_widget(
     100
 )
 
+# ===== MAIN PANEL SYSTEM =====
+mainpanelboolean = False
+mainpanel_container = tk.Frame(mainframe)
+mainpanel_container.place(relx=0, rely=0, relwidth=1, relheight=1)
+# keep the container visually behind so it doesn't cover content
+mainpanel_container.config(bg=mainframe.cget("bg"))
+mainpanel_container.lower()
+
+mainpanels = {}
+
+def create_panel(name, parent=None):
+    if parent is None:
+        parent = mainpanel_container
+    frame = tk.Frame(parent, bg="#a0a0a0", bd=3, relief="solid")
+    mainpanels[name] = frame
+    return frame
+
+def show_panel(name):
+    if not mainpanelboolean:
+        mainpanels[name].tkraise()
+
+
+def hide_panels():
+    # kept for compatibility but not used; individual panels are hidden
+    return
+
+
+def toggle_mainpanel():
+    """Toggle only the 'upgrade' panel: place it or remove it."""
+    global mainpanelboolean
+    panel = mainpanels.get("upgrade")
+    if panel is None:
+        return
+
+    if not mainpanelboolean:
+        panel.place(relx=0.2, rely=0.6, width=500, height=500, anchor="center")
+        # ensure the upgrade panel is above other widgets (like the money label)
+        panel.lift()
+        mainpanelboolean = True
+    else:
+        panel.place_forget()
+        mainpanelboolean = False
+
+
+upgradepanel = create_panel("upgrade", parent=mainframe)
+
 upgradepanelbutton = tk.Button(
     mainframe,
     text="Upgrades",
     bg="#98D18D",
     bd=2,
-    relief="solid"
+    relief="solid",
+    command=toggle_mainpanel
 )
 add_widget(
     mainframe,
@@ -125,14 +178,71 @@ add_widget(
     20
 )
 
-panel = tk.Frame(mainframe, bg="#A0A0A0", bd=3, relief="solid")
-panel.place(
-    relx=0.2,
-    rely=0.5,
-    width=500,
-    height=500
+upgradebuttonI = tk.Button(
+    upgradepanel,
+    text="Upgrade I",
+    bg="#00c800",
+    bd=2,
+    relief="solid"
+)
+add_widget(
+    upgradepanel,
+    upgradebuttonI,
+    0.5, 0.1, 400, 50,
+    "center",
+    "Cascadia Code",
+    20
 )
 
+upgradebuttonII = tk.Button(
+    upgradepanel,
+    text="Upgrade II",
+    bg="#00c800",
+    bd=2,
+    relief="solid"
+)
+add_widget(
+    upgradepanel,
+    upgradebuttonII,
+    0.5, 0.4, 400, 50,
+    "center",
+    "Cascadia Code",
+    20
+)
+
+upgradebuttonIII = tk.Button(
+    upgradepanel,
+    text="Upgrade III",
+    bg="#00c800",
+    bd=2,
+    relief="solid"
+)
+add_widget(
+    upgradepanel,
+    upgradebuttonIII,
+    0.5, 0.7, 400, 50,
+    "center",
+    "Cascadia Code",
+    20
+)
+
+upgradelabelI = tk.Label(
+    upgradepanel,
+    text="Increases cash per click by 1",
+    bg="#FFFFFF",
+    bd=2,
+    highlightthickness=0,
+    relief="solid",
+    wraplength=180
+)
+add_widget(
+    upgradepanel,
+    upgradelabelI,
+    0.5, 0.2, 200, 50,
+    "ne",
+    "Cascadia Code",
+    10
+)
 
 # ===== RESIZE HANDLER =====
 def resize(event):
