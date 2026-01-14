@@ -1,5 +1,10 @@
 import tkinter as tk
 from tkinter import font
+import os, sys
+if os.environ.get("DISPLAY", "") == "":
+    print("No display found. Running in headless mode — exiting or using CLI fallback.")
+    sys.exit(1)  # or implement CLI fallback
+root = tk.Tk()
 
 # ===== BASE RESOLUTION =====
 basewidth = 1600
