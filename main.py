@@ -464,3 +464,4 @@ container.bind("<Configure>", resize)
 show_page("play")
 
 root.mainloop()
+hi = 1
