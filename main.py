@@ -18,6 +18,19 @@ def gain_cash():
     cash += 1
     cash_var.set(f"Cash: {cash}")
 
+def spend_cash(amount):
+    global cash
+    if cash >= amount:
+        cash -= amount
+        cash_var.set(f"Cash: {cash}")
+        return True
+    return False
+
+
+
+def updateupgrade_labels():
+    pass  # Placeholder for future upgrade label updates
+
 # ===== PAGE CONTAINER =====
 container = tk.Frame(root)
 container.pack(fill="both", expand=True)
