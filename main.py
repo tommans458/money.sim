@@ -10,23 +10,54 @@ root.title("Money Clicker")
 root.geometry("1600x900")
 
 # ===== LOGIC =====
-cash = 0
-cash_var = tk.StringVar(value="Cash: 0")
+class moneyevent():
+    def __init__(self):
 
-def gain_cash():
-    global cash
-    cash += 1
-    cash_var.set(f"Cash: {cash}")
+        # init main_operations
+        self.cashadder = 1  # starting adder
+        self.totalcash = 0  # starting cash
+        self.addmulti = 2  # multiplier for cashadder
+        self.gameend = False
 
-def spend_cash(amount):
-    global cash
-    if cash >= amount:
-        cash -= amount
-        cash_var.set(f"Cash: {cash}")
-        return True
-    return False
+        # init upgrade_operations
+        self.multiearncost = 50
+        self.incrmulticost = 100
 
 
+    # main operations
+    def cash_add(self):
+        self.totalcash += self.cashadder
+        return self.totalcash
+
+    def add_multi(self):
+        self.cashadder = self.cashadder * self.addmulti
+
+    def change_multi(self):
+        self.addmulti *= 1.2
+
+    def get_cash(self):
+        return self.totalcash
+    
+    def endgame(self):
+        self.gameend = True
+
+    # upgrade operations
+    def multiupgr1(self):
+        self.multiearncost *= 2.5
+
+    def multiupgr2(self):
+        self.incrmulticost *= 3
+
+    def checkbalance(self, upgrade):
+        if self.totalcash >= upgrade:
+            self.totalcash -= upgrade
+            return True
+        elif self.totalcash < upgrade:
+            return False
+        
+cash = moneyevent()
+upgr1vallabelstrvar = tk.StringVar(f"Value: {cash.cashadder * cash.addmulti} per click")
+upgr2vallabelstrvar = tk.StringVar(f"Value: {cash.addmulti * 1.2}")
 
 def updateupgrade_labels():
     pass  # Placeholder for future upgrade label updates
@@ -403,7 +434,7 @@ add_widget(
 
 upgradevaluelabelI = tk.Label(
     upgradepanel,
-    text="Value: +1 Cash/Click",
+    text="Value: ",
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
@@ -420,7 +451,7 @@ add_widget(
 )
 upgradevaluelabelII = tk.Label(
     upgradepanel,
-    text="Value: x2 Cash/Click",
+    text="Value: x",
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
@@ -477,4 +508,3 @@ container.bind("<Configure>", resize)
 show_page("play")
 
 root.mainloop()
-hi = 1
