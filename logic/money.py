@@ -1,3 +1,6 @@
+import time
+import threading
+
 class MoneyEvent:
     def __init__(self):
         # main operations
@@ -10,8 +13,10 @@ class MoneyEvent:
         # upgrade operations
         self.upgrmulticounter = 0
         self.upgrincrmulticounter = 0
+        self.passivecounter = 0
         self.multiearncost = 50
         self.incrmulticost = 100
+        self.passivecost = 1000
 
     # main operations
     def cash_add(self):
@@ -29,16 +34,32 @@ class MoneyEvent:
     def get_cash(self):
         return self.totalcash
 
-    def passive_earnings(self):
+    def gain_passive_earnings(self):
         if self.earnpassively:
-            self.passiveincome += 1
+            def _earn_passive():
+                while True:
+                    self.totalcash += self.passiveincome
+                    time.sleep(1)
+            
+            thread = threading.Thread(target=_earn_passive, daemon=True)
+            thread.start()
+
+    def upgrade_passive_counter(self):
+        self.passivecounter += 1
+        self.passivecost *= 2.7
+
+    def upgrade_passive(self):
+        self.passiveincome *= 2.5
+
+    def starting_passive_income(self):
+        self.passiveincome += 10
 
     # upgrade operations
     def multiupgr1(self):
-        self.multiearncost *= 2
+        self.multiearncost *= 2.1
 
     def multiupgr2(self):
-        self.incrmulticost *= 2.5
+        self.incrmulticost *= 2.4
 
     def checkbalance(self, upgrade):
         if self.totalcash >= upgrade:

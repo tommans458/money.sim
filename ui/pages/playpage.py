@@ -20,8 +20,6 @@ def build_play_page(frame, callbacks=None):
     # ===== PLAY BUTTON =====
     def on_play():
         show_page("main")
-        if callbacks and "start_game" in callbacks:
-            callbacks["start_game"]()
     
     playbutton = tk.Button(
         frame,

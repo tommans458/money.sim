@@ -37,8 +37,16 @@ def add_cash():
 
 def start_earn_passive():
     """Start passive income."""
-    cash.earnpassively = True
+    if cash.earnpassively == False:
+        cash.earnpassively = True
+        return True
+    elif cash.earnpassively == True:
+        return False
 
+def add_passive():
+    """Handle passive cash per second"""
+    cash.gain_passive_earnings()
+    state["cashvar"].set(f"${cash.totalcash:.2f}")
 
 def update_upgrade_labels(upgrade):
     """Update UI labels for the given upgrade."""
@@ -51,6 +59,10 @@ def update_upgrade_labels(upgrade):
         state["upgr2costlabelstrvar"].set(f"Cost: ${cash.incrmulticost:.2f}")
         state["upgr2vallabelstrvar"].set(f"{cash.addmulti:.2f} -> {cash.addmulti * 1.4:.2f}")
         state["upgr1vallabelstrvar"].set(f"{cash.cashadder:.2f} -> {cash.cashadder + cash.addmulti:.2f}")
+    elif upgrade == 3:
+        state["upgr3countlabelstrvar"].set(f"Upgrades purchased: {cash.passivecounter}")
+        state["upgr3costlabelstrvar"].set(f"Cost: ${cash.passivecost}")
+        state["upgr3vallabelstrvar"].set(f"{cash.passiveincome:.2f} -> {cash.passiveincome * 2.5:.2f}")
 
 
 
@@ -72,6 +84,18 @@ def try_purchase(upgrade):
             # Update UI
             state["cashvar"].set(f"${cash.totalcash:.2f}")
             update_upgrade_labels(2)
+    elif upgrade == 3:
+        cost = cash.passivecost
+        if cash.checkbalance(cost):
+            if start_earn_passive():  # First time returns True
+                cash.starting_passive_income()
+                cash.gain_passive_earnings()
+            else:  # Subsequent purchases
+                cash.upgrade_passive()
+            cash.upgrade_passive_counter()
+            # Update UI
+            state["cashvar"].set(f"${cash.totalcash:.2f}")
+            update_upgrade_labels(3)
 
 
 def toggle_upgradepanel(panel):
@@ -86,9 +110,15 @@ def toggle_upgradepanel(panel):
         upgrade_panel_visible = False
 
 
+def update_cash_label():
+    """Continuously update the cash label to reflect passive income changes."""
+    state["cashvar"].set(f"${cash.totalcash:.2f}")
+    root.after(1000, update_cash_label)  # Update every 100ms
+
+
 callbacks = {
     "add_cash": add_cash,
-    "start_game": start_earn_passive,
+    "start_passive": start_earn_passive,
     "try_purchase": try_purchase,
     "toggle_upgradepanel": toggle_upgradepanel,
 }
@@ -105,5 +135,8 @@ container.bind("<Configure>", lambda event: resize_widgets(event, basewidth, bas
 
 # ===== START PAGE =====
 show_page("play")
+
+# ===== START CASH LABEL UPDATE LOOP =====
+update_cash_label()
 
 root.mainloop()

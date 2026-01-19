@@ -1,10 +1,11 @@
 import tkinter as tk
 from ui.layout import add_widget
 
-
 def build_upgrade_panel(upgradepanel, cash, state, callbacks):
     """Build the upgrade panel."""
     
+
+
     # ===== UPGRADE I =====
     upgradebuttonI = tk.Button(
         upgradepanel,
@@ -185,13 +186,16 @@ def build_upgrade_panel(upgradepanel, cash, state, callbacks):
         5
     )
 
+
+
     # ===== UPGRADE III =====
     upgradebuttonIII = tk.Button(
         upgradepanel,
-        text="Upgrade III (placeholder)",
+        text="Upgrade III",
         bg="#00c800",
         bd=2,
-        relief="solid"
+        relief="solid",
+        command=lambda: callbacks["try_purchase"](3)
     )
     add_widget(
         upgradepanel,
@@ -222,7 +226,7 @@ def build_upgrade_panel(upgradepanel, cash, state, callbacks):
 
     upgradecounterlabelIII = tk.Label(
         upgradepanel,
-        text="Upgrades Purchased: 0",
+        textvariable=state["upgr3countlabelstrvar"],
         bg="#FFFFFF",
         bd=2,
         highlightthickness=0,
@@ -240,7 +244,7 @@ def build_upgrade_panel(upgradepanel, cash, state, callbacks):
 
     upgradecostlabelIII = tk.Label(
         upgradepanel,
-        text="Cost: _",
+        textvariable=state["upgr3costlabelstrvar"],
         bg="#FFFFFF",
         bd=2,
         highlightthickness=0,
@@ -258,7 +262,7 @@ def build_upgrade_panel(upgradepanel, cash, state, callbacks):
 
     upgradevaluelabelIII = tk.Label(
         upgradepanel,
-        text="Value: _",
+        textvariable=state["upgr3vallabelstrvar"],
         bg="#FFFFFF",
         bd=2,
         highlightthickness=0,
