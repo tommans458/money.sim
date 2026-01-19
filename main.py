@@ -18,6 +18,7 @@ class moneyevent():
         self.cashadder = 1  # starting adder
         self.totalcash = 0  # starting cash
         self.addmulti = 1  # multiplier for cashadder
+        self.passiveincome = 0 # starting passive earnings
 
         # init upgrade_operations
         self.upgrmulticounter = 0
@@ -41,6 +42,8 @@ class moneyevent():
 
     def get_cash(self):
         return self.totalcash
+    
+    def 
 
     # upgrade operations
     def multiupgr1(self):
