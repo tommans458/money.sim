@@ -19,6 +19,7 @@ class moneyevent():
         self.totalcash = 0  # starting cash
         self.addmulti = 1  # multiplier for cashadder
         self.passiveincome = 0 # starting passive earnings
+        self.earnpassively = False
 
         # init upgrade_operations
         self.upgrmulticounter = 0
@@ -43,7 +44,9 @@ class moneyevent():
     def get_cash(self):
         return self.totalcash
     
-    def 
+    def passive_earnings(self):
+        if self.earnpassively:
+            self.passiveincome += 1
 
     # upgrade operations
     def multiupgr1(self):
@@ -74,6 +77,8 @@ def add_cash():
     cash.cash_add()
     cashvar.set(f"${cash.totalcash:.2f}")
 
+def start_earn_passive():
+    cash.earnpassively = True
 
 def updateupgrade_labels(upgrade):
     # Update only the UI labels for the given upgrade (no state changes)
@@ -159,7 +164,7 @@ playbutton = tk.Button(
     bg="#00c800",
     bd=2,
     relief="solid",
-    command=lambda: show_page("main")
+    command=lambda: (show_page("main"), start_earn_passive())
 )
 add_widget(
     playframe,
@@ -557,4 +562,5 @@ container.bind("<Configure>", resize)
 # ===== START PAGE =====
 show_page("play")
 
+root.after(1000, cash.passive_earnings())
 root.mainloop()
