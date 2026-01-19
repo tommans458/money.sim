@@ -1,5 +1,6 @@
 import tkinter as tk
 from tkinter import font
+import time
 
 # ===== BASE RESOLUTION =====
 basewidth = 1600
@@ -16,10 +17,11 @@ class moneyevent():
         # init main_operations
         self.cashadder = 1  # starting adder
         self.totalcash = 0  # starting cash
-        self.addmulti = 2  # multiplier for cashadder
-        self.gameend = False
+        self.addmulti = 1  # multiplier for cashadder
 
         # init upgrade_operations
+        self.upgrmulticounter = 0
+        self.upgrincrmulticounter = 0
         self.multiearncost = 50
         self.incrmulticost = 100
 
@@ -29,24 +31,23 @@ class moneyevent():
         self.totalcash += self.cashadder
         return self.totalcash
 
-    def add_multi(self):
-        self.cashadder = self.cashadder * self.addmulti
+    def add_multi(self): # (upgrade 1)
+        self.cashadder = self.cashadder + self.addmulti
+        self.upgrmulticounter += 1
 
-    def change_multi(self):
-        self.addmulti *= 1.2
+    def change_multi(self): # (upgrade 2)
+        self.addmulti *= 1.4
+        self.upgrincrmulticounter += 1
 
     def get_cash(self):
         return self.totalcash
-    
-    def endgame(self):
-        self.gameend = True
 
     # upgrade operations
     def multiupgr1(self):
-        self.multiearncost *= 2.5
+        self.multiearncost *= 2
 
     def multiupgr2(self):
-        self.incrmulticost *= 3
+        self.incrmulticost *= 2.5
 
     def checkbalance(self, upgrade):
         if self.totalcash >= upgrade:
@@ -56,11 +57,55 @@ class moneyevent():
             return False
         
 cash = moneyevent()
-upgr1vallabelstrvar = tk.StringVar(f"Value: {cash.cashadder * cash.addmulti} per click")
-upgr2vallabelstrvar = tk.StringVar(f"Value: {cash.addmulti * 1.2}")
 
-def updateupgrade_labels():
-    pass  # Placeholder for future upgrade label updates
+cashvar = tk.StringVar(master=root, value=f"${cash.totalcash:.2f}")
+
+upgr1countlabelstrvar = tk.StringVar(master=root, value=f"Upgrades purchased: {cash.upgrmulticounter}")
+upgr2countlabelstrvar = tk.StringVar(master=root, value=f"Upgrades purchased: {cash.upgrincrmulticounter}")
+upgr1costlabelstrvar = tk.StringVar(master=root, value=f"Cost: ${cash.multiearncost:.2f}")
+upgr2costlabelstrvar = tk.StringVar(master=root, value=f"Cost: ${cash.incrmulticost:.2f}")
+upgr1vallabelstrvar = tk.StringVar(master=root, value=f"{cash.cashadder:.2f} -> {cash.cashadder + cash.addmulti:.2f}")
+upgr2vallabelstrvar = tk.StringVar(master=root, value=f"{cash.addmulti:.2f} -> {cash.addmulti * 1.4:.2f}")
+
+def add_cash():
+    cash.cash_add()
+    cashvar.set(f"${cash.totalcash:.2f}")
+
+
+def updateupgrade_labels(upgrade):
+    # Update only the UI labels for the given upgrade (no state changes)
+    if upgrade == 1:
+        upgr1countlabelstrvar.set(value=f"Upgrades purchased: {cash.upgrmulticounter}")
+        upgr1costlabelstrvar.set(value=f"Cost: ${cash.multiearncost:.2f}")
+        upgr1vallabelstrvar.set(value=f"{cash.cashadder:.2f} -> {cash.cashadder + cash.addmulti:.2f}")
+    elif upgrade == 2:
+        upgr2countlabelstrvar.set(value=f"Upgrades purchased: {cash.upgrincrmulticounter}")
+        upgr2costlabelstrvar.set(value=f"Cost: ${cash.incrmulticost:.2f}")
+        upgr2vallabelstrvar.set(value=f"{cash.addmulti:.2f} -> {cash.addmulti * 1.2:.2f}")
+        upgr1vallabelstrvar.set(value=f"{cash.cashadder:.2f} -> {cash.cashadder + cash.addmulti:.2f}")
+
+
+
+def try_purchase(upgrade):
+    """Attempt to purchase the given upgrade (1 or 2)."""
+    if upgrade == 1:
+        cost = cash.multiearncost
+        if cash.checkbalance(cost):
+            cash.add_multi()
+            cash.multiupgr1()
+            # update UI
+            cashvar.set(f"${cash.totalcash:.2f}")
+            updateupgrade_labels(1)
+    elif upgrade == 2:
+        cost = cash.incrmulticost
+        if cash.checkbalance(cost):
+            cash.change_multi()
+            cash.multiupgr2()
+            # update UI
+            cashvar.set(f"${cash.totalcash:.2f}")
+            updateupgrade_labels(2)
+
+
 
 # ===== PAGE CONTAINER =====
 container = tk.Frame(root)
@@ -127,7 +172,7 @@ add_widget(
 
 moneylabel = tk.Label(
     mainframe,
-    textvariable=cash_var,
+    textvariable=cashvar,
     bg=mainframe.cget("bg"),
     bd=0,
     highlightthickness=0,
@@ -136,7 +181,7 @@ moneylabel = tk.Label(
 add_widget(
     mainframe,
     moneylabel,
-    0.5, 0.25, 1400, 200,
+    0.5, 0.1, 1400, 200,
     "center",
     "Cascadia Code",
     70
@@ -148,7 +193,7 @@ moneybutton = tk.Button(
     bg="#FFFF00",
     bd=2,
     relief="solid",
-    command=gain_cash
+    command=add_cash
 )
 add_widget(
     mainframe,
@@ -227,7 +272,8 @@ upgradebuttonI = tk.Button(
     text="Upgrade I",
     bg="#00c800",
     bd=2,
-    relief="solid"
+    relief="solid",
+    command=lambda: try_purchase(1)
 )
 add_widget(
     upgradepanel,
@@ -243,7 +289,8 @@ upgradebuttonII = tk.Button(
     text="Upgrade II",
     bg="#00c800",
     bd=2,
-    relief="solid"
+    relief="solid",
+    command=lambda: try_purchase(2)
 )
 add_widget(
     upgradepanel,
@@ -256,7 +303,7 @@ add_widget(
 
 upgradebuttonIII = tk.Button(
     upgradepanel,
-    text="Upgrade III",
+    text="Upgrade III (placeholder)",
     bg="#00c800",
     bd=2,
     relief="solid"
@@ -272,7 +319,7 @@ add_widget(
 
 upgradelabelI = tk.Label(
     upgradepanel,
-    text="Increases cash per click by 1",
+    text="Increases cash per click",
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
@@ -326,7 +373,7 @@ add_widget(
 
 upgradecounterlabelI = tk.Label(
     upgradepanel,
-    text="Upgrades Purchased: 0",
+    textvariable=upgr1countlabelstrvar,
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
@@ -344,7 +391,7 @@ add_widget(
 
 upgradecounterlabelII = tk.Label(
     upgradepanel,
-    text="Upgrades Purchased: 0",
+    textvariable=upgr2countlabelstrvar,
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
@@ -380,7 +427,7 @@ add_widget(
 
 upgradecostlabelI = tk.Label(
     upgradepanel,
-    text="Cost: 10 Cash",
+    textvariable=upgr1costlabelstrvar,
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
@@ -398,7 +445,7 @@ add_widget(
 
 upgradecostlabelII = tk.Label(
     upgradepanel,
-    text="Cost: 100 Cash",
+    textvariable=upgr2costlabelstrvar,
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
@@ -416,7 +463,7 @@ add_widget(
 
 upgradecostlabelIII = tk.Label(
     upgradepanel,
-    text="Cost: 1000 Cash",
+    text="Cost: _",
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
@@ -434,12 +481,12 @@ add_widget(
 
 upgradevaluelabelI = tk.Label(
     upgradepanel,
-    text="Value: ",
+    textvariable=upgr1vallabelstrvar,
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
     relief="solid",
-    wraplength=100
+    wraplength=70
 )
 add_widget(
     upgradepanel,
@@ -451,12 +498,12 @@ add_widget(
 )
 upgradevaluelabelII = tk.Label(
     upgradepanel,
-    text="Value: x",
+    textvariable=upgr2vallabelstrvar,
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
     relief="solid",
-    wraplength=100
+    wraplength=70
 )
 add_widget(
     upgradepanel,
@@ -468,12 +515,12 @@ add_widget(
 )
 upgradevaluelabelIII = tk.Label(
     upgradepanel,
-    text="Value: +1 Cash/Sec",
+    text="Value: _",
     bg="#FFFFFF",
     bd=2,
     highlightthickness=0,
     relief="solid",
-    wraplength=100
+    wraplength=70
 )
 add_widget(
     upgradepanel,
