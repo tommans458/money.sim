@@ -1,39 +1,25 @@
 import tkinter as tk
-from ui.layout import add_widget
 from ui.pages import show_page
 
+def build_play_page(frame, callbacks):
+    frame.columnconfigure(0, weight=1)
+    frame.rowconfigure((0,1,2), weight=1)
 
-def build_play_page(frame, callbacks=None):
-    """Build the play/menu page."""
-    
-    # ===== TITLE =====
-    maintitle = tk.Label(frame, text="Money Clicker")
-    add_widget(
+    title = tk.Label(
         frame,
-        maintitle,
-        0.5, 0.15, 1000, 200,
-        "center",
-        "Cascadia Code",
-        35
+        text="Money Clicker",
+        font=("Cascadia Code", 36)
     )
+    title.grid(row=0, column=0, sticky="s")
 
-    # ===== PLAY BUTTON =====
-    def on_play():
-        show_page("main")
-    
-    playbutton = tk.Button(
+    play_button = tk.Button(
         frame,
         text="Play",
+        font=("Cascadia Code", 20),
         bg="#00c800",
-        bd=2,
-        relief="solid",
-        command=on_play
+        command=lambda: (
+            show_page("main"),
+            callbacks["start_passive"]()
+        )
     )
-    add_widget(
-        frame,
-        playbutton,
-        0.5, 0.5, 300, 150,
-        "center",
-        "Cascadia Code",
-        20
-    )
+    play_button.grid(row=1, column=0, sticky="n", ipadx=40, ipady=20)

@@ -131,7 +131,11 @@ build_play_page(play_frame, callbacks)
 build_main_page(main_frame, cash, state, callbacks)
 
 # ===== RESIZE HANDLER =====
-container.bind("<Configure>", lambda event: resize_widgets(event, basewidth, baseheight))
+container = tk.Frame(root)
+container.pack(fill="both", expand=True)
+container.rowconfigure(0, weight=1)
+container.columnconfigure(0, weight=1)
+
 
 # ===== START PAGE =====
 show_page("play")
