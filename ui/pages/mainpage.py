@@ -1,9 +1,10 @@
 import tkinter as tk
 from ui.panels.mainpage_panel.upgradepanel import build_upgrade_panel
 
+
 def build_main_page(frame, cash, state, callbacks):
-    frame.columnconfigure((0,1,2), weight=1)
-    frame.rowconfigure((0,1,2), weight=1)
+    frame.columnconfigure((0, 1, 2), weight=1)
+    frame.rowconfigure((0, 1, 2), weight=1)
 
     cash_label = tk.Label(
         frame,

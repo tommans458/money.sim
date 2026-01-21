@@ -1,9 +1,10 @@
 import tkinter as tk
 from ui.pages import show_page
 
+
 def build_play_page(frame, callbacks):
     frame.columnconfigure(0, weight=1)
-    frame.rowconfigure((0,1,2), weight=1)
+    frame.rowconfigure((0, 1, 2), weight=1)
 
     title = tk.Label(
         frame,

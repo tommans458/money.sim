@@ -8,6 +8,7 @@ class MoneyEvent:
         self.totalcash = 0  # starting cash
         self.addmulti = 1  # multiplier for cashadder
         self.passiveincome = 0  # starting passive earnings
+        self.passivenextpay = 10
         self.earnpassively = False
 
         # upgrade operations
@@ -34,22 +35,31 @@ class MoneyEvent:
     def get_cash(self):
         return self.totalcash
 
-    def gain_passive_earnings(self):
-        if self.earnpassively:
-            def _earn_passive():
-                while True:
+    def start_passive_thread(self):
+        # Prevent multiple threads from being created
+        if getattr(self, "_passive_thread_started", False):
+            return
+
+        self._passive_thread_started = True
+
+        def _loop():
+            while True:
+                if self.passiveincome > 0:
                     self.totalcash += self.passiveincome
-                    time.sleep(1)
-            
-            thread = threading.Thread(target=_earn_passive, daemon=True)
-            thread.start()
+                time.sleep(1)
+
+        thread = threading.Thread(target=_loop, daemon=True)
+        thread.start()
+
+
 
     def upgrade_passive_counter(self):
         self.passivecounter += 1
         self.passivecost *= 2.7
 
     def upgrade_passive(self):
-        self.passiveincome *= 2.5
+        self.passiveincome = self.passivenextpay
+        self.passivenextpay *= 2.5
 
     def starting_passive_income(self):
         self.passiveincome += 10
