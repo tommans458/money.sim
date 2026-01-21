@@ -67,10 +67,8 @@ def try_purchase(upgrade):
         cost = cash.passivecost
         if cash.checkbalance(cost):
             if cash.passivecounter == 0:  # First time
-                cash.starting_passive_income()
                 cash.start_passive_thread()
-            else:
-                cash.upgrade_passive()
+            cash.upgrade_passive()
             cash.upgrade_passive_counter()
             state["cashvar"].set(f"${cash.totalcash:.2f}")
             update_upgrade_labels(3)

@@ -55,9 +55,6 @@ class MoneyEvent:
         self.passiveincome = self.passivenextpay
         self.passivenextpay *= 2.5
 
-    def starting_passive_income(self):
-        self.passiveincome += 10
-
     # upgrade operations
     def multiupgr1(self):
         self.multiearncost *= 2.1
