@@ -36,19 +36,13 @@ class MoneyEvent:
         return self.totalcash
 
     def start_passive_thread(self):
-        # Prevent multiple threads from being created
-        if getattr(self, "_passive_thread_started", False):
-            return
-
-        self._passive_thread_started = True
-
-        def _loop():
+        def start_loop():
             while True:
                 if self.passiveincome > 0:
                     self.totalcash += self.passiveincome
-                time.sleep(1)
+                    time.sleep(1)
 
-        thread = threading.Thread(target=_loop, daemon=True)
+        thread = threading.Thread(target=start_loop, daemon=True)
         thread.start()
 
 

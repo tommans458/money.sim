@@ -30,22 +30,6 @@ def add_cash():
     cash.cash_add()
     state["cashvar"].set(f"${cash.totalcash:.2f}")
 
-
-def start_earn_passive():
-    """Start passive income."""
-    if cash.earnpassively is False:
-        cash.earnpassively = True
-        return True
-    elif cash.earnpassively is True:
-        return False
-
-
-def add_passive():
-    """Handle passive cash per second."""
-    cash.gain_passive_earnings()
-    state["cashvar"].set(f"${cash.totalcash:.2f}")
-
-
 def update_upgrade_labels(upgrade):
     """Update UI labels for the given upgrade."""
     if upgrade == 1:
@@ -82,7 +66,7 @@ def try_purchase(upgrade):
     elif upgrade == 3:
         cost = cash.passivecost
         if cash.checkbalance(cost):
-            if start_earn_passive():  # First time
+            if cash.passivecounter == 0:  # First time
                 cash.starting_passive_income()
                 cash.start_passive_thread()
             else:
@@ -100,7 +84,6 @@ def update_cash_label():
 
 callbacks = {
     "add_cash": add_cash,
-    "start_passive": start_earn_passive,
     "try_purchase": try_purchase,
 }
 
